@@ -1,0 +1,358 @@
+/* CSS VARIABLES */
+
+:root {
+
+    /* Backgrounds */
+    --bg-page: #0b0f14;
+    --bg-section: #111827;
+    --bg-card: #1a2332;
+    --bg-terminal: #000000;
+
+    /* Text */
+    --text-primary: #d4fdd4;
+    --text-dark: #000000;
+
+    /* Theme Colors */
+    --terminal-green: #00ff88;
+    --terminal-cyan: #00c8ff;
+
+    /* Status Colors */
+    --status-warning: #ffd700;
+  
+    /* Clippy */
+    --clippy-note: #fffacd;
+}
+
+
+/* === GENERAL PAGE STYLING===  */
+
+body {
+    color: var(--text-primary);
+    background-color: var(--bg-page);
+    background-image: repeating-linear-gradient(0deg, rgba(0, 255, 100, 0.03) 0px, rgba(0, 255, 100, 0.03) 1px, transparent 1px, transparent 40px);
+    font-family: "Courier New", monospace;
+    margin: 2rem;
+}
+
+.container {
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+/* === HEADINGS === */
+
+h2 {
+    color: var(--terminal-green);
+    border-bottom: 1px solid var(--terminal-green);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+
+/* === HEADER === */
+
+header {
+    background-color: var(--bg-terminal);
+    border: 2px solid var(--terminal-green);
+    color: var(--terminal-green);
+    margin-bottom: 3rem;
+}
+
+header h1 {
+    text-shadow:
+        0 0 5px var(--terminal-green),
+        0 0 10px var(--terminal-green),
+        0 0 20px var(--terminal-green),
+        0 0 40px var(--terminal-green);
+    transition: letter-spacing 0.3s ease;
+}
+
+
+/* === HEADER MUSIC PLAYER === */
+
+.header-player {
+    background-color: var(--bg-page);
+    border-top: 1px solid var(--terminal-green);
+    color: var(--text-primary);
+    text-align: left;
+}
+
+.play-icon {
+    color: var(--terminal-green);
+    margin-right: 0.25rem;
+}
+
+
+/* === LISTS === */
+
+li {
+    list-style: none;
+}
+
+
+/* === SECTIONS === */
+
+section {
+    background-color: var(--bg-section);
+    border: 2px solid var(--terminal-green);
+    border-radius: 0.5rem;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+}
+
+
+/* === BUTTONS === */
+
+.btn {
+    border-width: 2px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.contact-terminal .btn {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* === CARDS === */
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--terminal-green);
+    color: var(--text-primary);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* === PROFILE IMAGE === */
+
+.profile-image {
+    border: 2px solid var(--terminal-green);
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+
+/* === HOVER & FOCUS EFFECTS === */
+
+/* SECTION HOVER */
+section:hover {
+    border-color: var(--terminal-cyan);
+}
+
+section:hover h2 {
+    text-shadow:
+        0 0 5px var(--terminal-green),
+        0 0 10px var(--terminal-green),
+        0 0 20px var(--terminal-green);
+}
+
+
+/* HEADER HOVER */
+header:hover {
+    box-shadow:
+        0 0 10px var(--terminal-green),
+        0 0 20px var(--terminal-green),
+        0 0 40px var(--terminal-green);
+}
+
+
+/* CARD HOVER */
+.card:hover {
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.7);
+    transform: translateY(-4px);
+}
+
+
+/* BUTTON HOVER */
+.btn:hover {
+    box-shadow: 0 0 12px white;
+    transform: scale(1.05);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--status-warning);
+    outline-offset: 3px;
+}
+
+.btn-danger:hover {
+    background-color: darkred;
+}
+
+
+/* MUSIC PLAYER ICON HOVER */
+.play-icon:hover {
+    text-shadow: 0 0 10px #ff7b00;
+}
+
+
+/* === CLIPPY POSITIONING & VISIBILITY === */
+
+.card-body {
+    position: relative;
+    overflow: visible;
+}
+
+.coffee-alert {
+    position: relative;
+}
+
+.profile-card {
+    position: relative;
+}
+
+.reboot-container {
+    position: relative;
+    display: inline-block;
+}
+
+.reboot-container .btn-danger {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* === CLIPPY APPEARANCE === */
+
+/* COFFEE CLIPPY */
+.clippy-coffee {
+    position: absolute;
+    left: 18rem;
+    top: -2rem;
+    width: 4rem;
+}
+
+
+/* PRIME CLIPPY */
+.clippy-prime {
+    opacity: 0;
+    position: absolute;
+    right: -3rem;
+    top: 1rem;
+    transform: translateX(20px);
+    transition: all 0.3s ease;
+    width: 4rem;
+}
+
+
+/* PROFILE CLIPPY */
+.clippy-profile {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 4rem;
+    opacity: 0;
+}
+
+
+/* REBOOT CLIPPY */
+.clippy-reboot {
+    height: 3rem;
+    left: 75%;
+    object-fit: contain;
+    opacity: 0;
+    position: absolute;
+    top: -2rem;
+    transform: translateX(-50%) translateY(15px);
+    transition: all 0.3s ease;
+    width: 3rem;
+    z-index: 1;
+}
+
+
+/* GENERAL CLIPPY SETTINGS */
+.clippy {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+
+/* === CLIPPY MESSAGES === */
+
+.clippy-message {
+    background-color: var(--clippy-note);
+    border: 1.5px solid var(--text-dark);
+    border-radius: 0.5rem;
+    color: var(--text-dark);
+    font-size: 0.8rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    opacity: 0;
+    padding: 0.25rem;
+    position: absolute;
+    transition: all 0.3s ease;
+}
+
+
+/* COFFEE MESSAGE */
+.coffee-message {
+    left: 1rem;
+    opacity: 0;
+    position: absolute;
+    top: 2rem;
+    width: 15rem;
+}
+
+
+/* PRIME MESSAGE */
+.prime-message {
+    right: 2rem;
+    top: -2rem;
+    width: 12rem;
+}
+
+
+/* REBOOT MESSAGE */
+.reboot-message {
+    left: 11rem;
+    opacity: 0;
+    position: absolute;
+    bottom: 75%;
+    transform: translateY(-50%);
+    width: 16rem;
+}
+
+
+/* === CLIPPY HOVER & FOCUS EFFECTS === */
+
+/* PRIME ALERT */
+.card:hover .clippy-prime {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.card:hover .prime-message {
+    opacity: 1;
+}
+
+
+/* COFFEE ALERT */
+.coffee-alert:hover .clippy,
+.coffee-alert:hover .coffee-message {
+    opacity: 1;
+}
+
+
+/* PROFILE ALERT */
+.profile-card:hover .clippy {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.profile-card:hover .profile-message {
+    opacity: 1;
+}
+
+
+/* REBOOT ALERT */
+.reboot-container:hover .clippy,
+.reboot-container:hover .reboot-message {
+    opacity: 1;
+}
+
+.reboot-container:hover .clippy-reboot {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
